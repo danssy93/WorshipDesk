@@ -1,0 +1,95 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #0f0f0f;
+  --bg2: #161616;
+  --bg3: #1a1a1a;
+  --line: #2a2a2a;
+  --txt: #e8e8e8;
+  --txt2: #888888;
+  --txt3: #555555;
+  --accent: #2a7a4f;
+  --accent-fg: #4ade80;
+  --accent-bg: #1a4a2e;
+  --accent-border: #2a7a4f;
+  --sel: #1a2a1e;
+  --sel-border: #2a7a4f;
+  --badge: #1e1e1e;
+  --danger: #7f1d1d;
+  --danger-fg: #f87171;
+}
+
+:root[data-theme="light"] {
+  --bg: #f5f5f5;
+  --bg2: #ffffff;
+  --bg3: #fafafa;
+  --line: #e5e5e5;
+  --txt: #111111;
+  --txt2: #666666;
+  --txt3: #999999;
+  --accent: #3b30c4;
+  --accent-fg: #ffffff;
+  --accent-bg: #3b30c4;
+  --accent-border: #3b30c4;
+  --sel: #eeecfc;
+  --sel-border: #3b30c4;
+  --badge: #efefef;
+  --danger: #fee2e2;
+  --danger-fg: #dc2626;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background: var(--bg);
+  color: var(--txt);
+  font-size: 13px;
+  line-height: 1.5;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+input {
+  font-family: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--txt3);
+}
