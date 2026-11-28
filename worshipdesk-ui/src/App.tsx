@@ -5,6 +5,7 @@ import SongsPage from "./pages/SongsPage";
 import RecognitionPage from "./pages/RecognitionPage";
 import AddSongPage from "./pages/AddSongPage";
 import PlaceholderPage from "./pages/PlaceholderPage";
+import ImportPage from "./pages/ImportPage";
 
 type Page =
   | "songs"
@@ -12,6 +13,7 @@ type Page =
   | "bible"
   | "projection"
   | "add-song"
+  | "import"
   | "settings";
 
 export default function App() {
@@ -26,6 +28,8 @@ export default function App() {
         return <RecognitionPage />;
       case "add-song":
         return <AddSongPage />;
+      case "import":
+        return <ImportPage onImportDone={() => {}} />;
       case "bible":
         return (
           <PlaceholderPage
@@ -60,11 +64,13 @@ export default function App() {
         theme={theme}
         onToggleTheme={toggle}
       />
-      <main style={styles.main}>{renderPage()}</main>
-      <div style={styles.footer}>
-        <span>WorshipDesk v1.0</span>
-        <span style={styles.pill}>Ready</span>
-        <span style={{ marginLeft: "auto" }}>SQLite · Local</span>
+      <div style={styles.rightCol}>
+        <main style={styles.main}>{renderPage()}</main>
+        <div style={styles.footer}>
+          <span>WorshipDesk v1.0</span>
+          <span style={styles.pill}>Ready</span>
+          <span style={{ marginLeft: "auto" }}>SQLite · Local</span>
+        </div>
       </div>
     </div>
   );
@@ -73,21 +79,27 @@ export default function App() {
 const styles: Record<string, React.CSSProperties> = {
   shell: {
     display: "flex",
+    flexDirection: "row",
     height: "100vh",
     width: "100vw",
     overflow: "hidden",
-    flexDirection: "row",
-    flexWrap: "wrap",
+  },
+  rightCol: {
+    flex: 1,
+    display: "flex",
+    flexDirection: "column",
+    overflow: "hidden",
+    minWidth: 0,
+    minHeight: 0,
   },
   main: {
     flex: 1,
     display: "flex",
     flexDirection: "column",
     overflow: "hidden",
-    minWidth: 0,
+    minHeight: 0,
   },
   footer: {
-    width: "100%",
     background: "var(--bg2)",
     borderTop: "0.5px solid var(--line)",
     padding: "6px 16px",
@@ -96,6 +108,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: "8px",
     fontSize: "10px",
     color: "var(--txt3)",
+    flexShrink: 0,
   },
   pill: {
     background: "var(--accent-bg)",

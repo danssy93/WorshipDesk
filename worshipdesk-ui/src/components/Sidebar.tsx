@@ -8,6 +8,7 @@ import {
   IconBuildingChurch,
   IconSun,
   IconMoon,
+  IconUpload,
 } from "@tabler/icons-react";
 
 interface Props {
@@ -33,6 +34,7 @@ const navItems = [
     section: "Tools",
   },
   { id: "add-song", label: "Add Song", icon: IconPlus, section: "Admin" },
+  { id: "import", label: "Import Songs", icon: IconUpload, section: "Admin" },
   { id: "settings", label: "Settings", icon: IconSettings, section: "Admin" },
 ];
 
