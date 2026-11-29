@@ -23,7 +23,11 @@ const COPYRIGHT_OPTIONS = [
   { value: "unknown", label: "Unknown" },
 ];
 
-export default function SongsPage() {
+interface Props {
+  refreshKey?: number;
+}
+
+export default function SongsPage({ refreshKey = 0 }: Props) {
   const [query, setQuery] = useState("");
   const [allSongs, setAllSongs] = useState<Song[]>([]);
   const [results, setResults] = useState<Song[]>([]);
@@ -41,7 +45,7 @@ export default function SongsPage() {
 
   useEffect(() => {
     loadAllSongs();
-  }, []);
+  }, [refreshKey]);
 
   const loadAllSongs = async () => {
     setLoadingAll(true);

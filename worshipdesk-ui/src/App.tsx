@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useCallback } from "react";
 import { useTheme } from "./hooks/useTheme";
 import Sidebar from "./components/Sidebar";
 import SongsPage from "./pages/SongsPage";
@@ -6,6 +6,7 @@ import RecognitionPage from "./pages/RecognitionPage";
 import AddSongPage from "./pages/AddSongPage";
 import PlaceholderPage from "./pages/PlaceholderPage";
 import ImportPage from "./pages/ImportPage";
+import SettingsPage from "./pages/SettingsPage";
 
 type Page =
   | "songs"
@@ -19,17 +20,40 @@ type Page =
 export default function App() {
   const { theme, toggle } = useTheme();
   const [page, setPage] = useState<Page>("songs");
+  const [songsRefreshKey, setSongsRefreshKey] = useState(0);
+
+  const refreshSongs = useCallback(() => {
+    setSongsRefreshKey((k) => k + 1);
+  }, []);
+
+  const handleNavigate = (p: string) => {
+    setPage(p as Page);
+  };
 
   const renderPage = () => {
     switch (page) {
       case "songs":
-        return <SongsPage />;
+        return <SongsPage refreshKey={songsRefreshKey} />;
       case "recognition":
         return <RecognitionPage />;
       case "add-song":
-        return <AddSongPage />;
+        return (
+          <AddSongPage
+            onSaved={() => {
+              refreshSongs();
+              setPage("songs");
+            }}
+          />
+        );
       case "import":
-        return <ImportPage onImportDone={() => {}} />;
+        return (
+          <ImportPage
+            onImportDone={() => {
+              refreshSongs();
+              setPage("songs");
+            }}
+          />
+        );
       case "bible":
         return (
           <PlaceholderPage
@@ -45,14 +69,9 @@ export default function App() {
           />
         );
       case "settings":
-        return (
-          <PlaceholderPage
-            title="Settings"
-            description="Configure your church name, audio device, and preferences. Coming soon."
-          />
-        );
+        return <SettingsPage />;
       default:
-        return <SongsPage />;
+        return <SongsPage refreshKey={songsRefreshKey} />;
     }
   };
 
@@ -60,7 +79,7 @@ export default function App() {
     <div style={styles.shell}>
       <Sidebar
         active={page}
-        onNavigate={(p) => setPage(p as Page)}
+        onNavigate={handleNavigate}
         theme={theme}
         onToggleTheme={toggle}
       />

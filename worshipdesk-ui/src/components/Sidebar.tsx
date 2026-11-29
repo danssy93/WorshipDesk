@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import {
   IconMusic,
   IconWaveSine,
@@ -46,12 +47,37 @@ export default function Sidebar({
   theme,
   onToggleTheme,
 }: Props) {
+  const [churchName, setChurchName] = useState(
+    localStorage.getItem("wd-church-name") || "My Church",
+  );
+  const [city, setCity] = useState(localStorage.getItem("wd-city") || "Lagos");
+
+  const [logo, setLogo] = useState<string | null>(
+    localStorage.getItem("wd-church-logo") || null,
+  );
+  useEffect(() => {
+    const handler = () => {
+      setChurchName(localStorage.getItem("wd-church-name") || "My Church");
+      setCity(localStorage.getItem("wd-city") || "Lagos");
+      setLogo(localStorage.getItem("wd-church-logo") || null);
+    };
+    window.addEventListener("wd-settings-changed", handler);
+    return () => window.removeEventListener("wd-settings-changed", handler);
+  }, []);
+
   return (
     <aside style={styles.sidebar}>
       <div style={styles.logoRow}>
-        <div>
-          <div style={styles.logoName}>WorshipDesk</div>
-          <div style={styles.logoSub}>Media operator console</div>
+        <div style={styles.logoLeft}>
+          {logo ? (
+            <img src={logo} alt="logo" style={styles.logoImg} />
+          ) : (
+            <div style={styles.logoIcon}>⛪</div>
+          )}
+          <div>
+            <div style={styles.logoName}>WorshipDesk</div>
+            <div style={styles.logoSub}>Media operator console</div>
+          </div>
         </div>
         <button
           style={styles.toggleBtn}
@@ -93,9 +119,9 @@ export default function Sidebar({
       <div style={styles.churchInfo}>
         <div style={styles.churchRow}>
           <IconBuildingChurch size={12} />
-          <span style={styles.churchName}>My Church</span>
+          <span style={styles.churchName}>{churchName}</span>
         </div>
-        <div style={styles.churchLib}>Lagos · Local library</div>
+        <div style={styles.churchLib}>{city} · Local library</div>
       </div>
     </aside>
   );
@@ -193,5 +219,27 @@ const styles: Record<string, React.CSSProperties> = {
     fontSize: "10px",
     color: "var(--txt3)",
     marginTop: "2px",
+  },
+  logoLeft: {
+    display: "flex",
+    alignItems: "center",
+    gap: "8px",
+  },
+  logoImg: {
+    width: "28px",
+    height: "28px",
+    objectFit: "contain",
+    borderRadius: "6px",
+  },
+  logoIcon: {
+    width: "28px",
+    height: "28px",
+    borderRadius: "6px",
+    background: "var(--accent-bg)",
+    border: "0.5px solid var(--accent-border)",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    fontSize: "14px",
   },
 };

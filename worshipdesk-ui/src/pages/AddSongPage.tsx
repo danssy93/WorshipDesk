@@ -9,7 +9,11 @@ const COPYRIGHT_OPTIONS = [
   { value: "unknown", label: "Unknown" },
 ];
 
-export default function AddSongPage() {
+interface Props {
+  onSaved?: () => void;
+}
+
+export default function AddSongPage({ onSaved }: Props) {
   const [form, setForm] = useState({
     title: "",
     artist: "",
@@ -37,7 +41,8 @@ export default function AddSongPage() {
       setError("Lyrics are required.");
       return;
     }
-    setSaving(true);
+    setSaved(true);
+    if (onSaved) onSaved();
     setError("");
     try {
       await createSong(form);
