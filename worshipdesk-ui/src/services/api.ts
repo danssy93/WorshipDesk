@@ -25,6 +25,19 @@ export const createSong = (data: Partial<Song>) =>
 export const updateSong = (id: number, data: Partial<Song>) =>
   api.patch<Song>(`/songs/${id}`, data);
 
+export const fetchLyrics = (title: string, artist: string) =>
+  api.get<{
+    candidates: {
+      title: string;
+      artist: string;
+      lyrics: string;
+      source: string;
+    }[];
+    found: boolean;
+  }>(
+    `/lyrics/fetch?title=${encodeURIComponent(title)}&artist=${encodeURIComponent(artist)}`,
+  );
+
 export const deleteSong = (id: number) =>
   api.delete<{ message: string }>(`/songs/${id}`);
 
